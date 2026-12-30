@@ -1,0 +1,100 @@
+{
+  "id": "lua-alibaba-direct",
+  "name": "Alibaba Direct",
+  "version": "1.1.0",
+  "description": "Прямое подключение к Alibaba. Расход токенов в журнале по каждому запросу.",
+  "kind": "lua",
+  "main": "main.lua",
+  "api": 1,
+  "category": "assistant",
+  "types": [
+    "llm"
+  ],
+  "provides": [
+    "llm"
+  ],
+  "min_core": "0.11.9",
+  "permissions": [
+    "network",
+    "storage"
+  ],
+  "network_allow": [
+    "dashscope-intl.aliyuncs.com",
+    "dashscope.aliyuncs.com",
+    "dashscope-us.aliyuncs.com",
+    "cn-hongkong.dashscope.aliyuncs.com"
+  ],
+  "settings": [
+    {
+      "key": "api_key",
+      "label": "API-ключ Alibaba",
+      "type": "password",
+      "required": true,
+      "hint": "Сохраните ключ перед проверкой связи. Проверка запрашивает список моделей."
+    },
+    {
+      "key": "region",
+      "type": "select",
+      "label": "Регион ключа Model Studio",
+      "options": [
+        "sg",
+        "cn",
+        "us",
+        "hk"
+      ],
+      "default": "sg",
+      "option_labels": {
+        "sg": "Сингапур",
+        "cn": "Пекин",
+        "hk": "Гонконг",
+        "us": "Вирджиния"
+      }
+    },
+    {
+      "key": "model",
+      "label": "Модель по умолчанию",
+      "type": "select",
+      "default": "qwen-plus",
+      "hint": "Если в профиле ассистента модель не указана, используется эта",
+      "options": [
+        "qwen-plus",
+        "qwen-flash",
+        "qwen-max",
+        "deepseek-v3.2"
+      ]
+    },
+    {
+      "key": "effort",
+      "type": "select",
+      "label": "Размышления Qwen Plus и Flash",
+      "options": [
+        "auto",
+        "off",
+        "on"
+      ],
+      "default": "auto",
+      "option_labels": {
+        "auto": "По умолчанию",
+        "off": "Выключены",
+        "on": "Включены"
+      }
+    },
+    {
+      "key": "pricing",
+      "type": "textarea",
+      "label": "Тарифы за миллион токенов, USD",
+      "default": "",
+      "hint": "Регион модель вход выход [кэш]. Одна строка на тариф, например sg qwen-plus 1 2 0.5. Укажите свои цены."
+    }
+  ],
+  "actions": [
+    {
+      "id": "check",
+      "label": "Проверить связь и ключ"
+    },
+    {
+      "id": "usage",
+      "label": "Расход токенов и стоимость"
+    }
+  ]
+}
